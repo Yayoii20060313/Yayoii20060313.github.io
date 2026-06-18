@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>我的互动声音站</title>
+  <style>
+    body {
+      background: linear-gradient(135deg, #1e1e2f, #2a2a40);
+      color: #fff;
+      font-family: 'Segoe UI', sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      margin: 0;
+      text-align: center;
+    }
+    h1 { margin-bottom: 30px; font-size: 2rem; }
+    .button-group {
+      display: flex;
+      gap: 15px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    button {
+      background: #ff6b6b;
+      border: none;
+      padding: 15px 30px;
+      border-radius: 50px;
+      color: white;
+      font-size: 1.1rem;
+      cursor: pointer;
+      transition: 0.3s;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    }
+    button:hover { background: #ff5252; transform: translateY(-2px); }
+    #stopBtn { background: #4ecdc4; }
+    #stopBtn:hover { background: #3aa39f; }
+    .hint {
+      margin-top: 40px;
+      opacity: 0.7;
+      font-size: 0.95rem;
+    }
+  </style>
+</head>
+<body>
+  <h1>🎧 按下按键或点击按钮</h1>
+  <div class="button-group">
+    <button id="btn1">🔊 声音 1（键盘按 1）</button>
+    <button id="btn2">🔊 声音 2（键盘按 2）</button>
+    <button id="btn3">🔊 声音 3（键盘按 3）</button>
+    <button id="stopBtn">⏹️ 停止播放</button>
+  </div>
+  <p class="hint">💡 你也可以直接在键盘上按数字键 1、2、3 来播放对应的声音</p >
+
+  <!-- 音频文件，请保证文件名与下方一致 -->
+  <audio id="audio1" src="sound1.mp3" preload="auto"></audio>
+  <audio id="audio2" src="sound2.mp3" preload="auto"></audio>
+  <audio id="audio3" src="sound3.mp3" preload="auto"></audio>
+
+  <script>
+    // 绑定音频元素
+    const audios = {
+      '1': document.getElementById('audio1'),
+      '2': document.getElementById('audio2'),
+      '3': document.getElementById('audio3')
+    };
+
+    function playSound(key) {
+      // 先停止所有音频，然后播放选中的
+      for (let k in audios) {
+        audios[k].pause();
+        audios[k].currentTime = 0;
+      }
+      if (audios[key]) {
+        audios[key].play().catch(e => console.log('播放失败:', e));
+      }
+    }
+
+    // 监听键盘按下事件
+    document.addEventListener('keydown', (e) => {
+      if (e.key === '1' || e.key === '2' || e.key === '3') {
+        e.preventDefault(); // 避免按数字键时页面滚动
+        playSound(e.key);
+      }
+    });
+
+    // 按钮点击事件
+    document.getElementById('btn1').addEventListener('click', () => playSound('1'));
+    document.getElementById('btn2').addEventListener('click', () => playSound('2'));
+    document.getElementById('btn3').addEventListener('click', () => playSound('3'));
+
+    // 停止按钮
+    document.getElementById('stopBtn').addEventListener('click', () => {
+      for (let k in audios) {
+        audios[k].pause();
+        audios[k].currentTime = 0;
+      }
+    });
+  </script>
+</body>
+</html>
